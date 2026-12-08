@@ -12,7 +12,7 @@ const validateUser = (body, passwordRequired) => {
 
   if (age === undefined || age === null || String(age).trim() === "") {
     errors.age = "Age is required.";
-  } else if (isNaN(Number(age)) || Number(age) <= 0) {
+  } else if (!Number.isFinite(Number(age)) || Number(age) <= 0) {
     errors.age = "Age must be a valid number greater than zero.";
   }
 
@@ -50,15 +50,15 @@ exports.createUser = async (req, res) => {
     const errors = validateUser(req.body, true);
     if (Object.keys(errors).length > 0) return res.status(400).json({ errors });
 
-    const username = req.body.username.trim();
+    const username = String(req.body.username).trim();
     const exists = await User.findOne({ username });
     if (exists) {
       return res.status(409).json({ errors: { username: "This username is already taken." } });
     }
 
-    const hashedPassword = await bcrypt.hash(req.body.password, 10);
+    const hashedPassword = await bcrypt.hash(String(req.body.password), 10);
     const user = await User.create({
-      name: req.body.name.trim(),
+      name: String(req.body.name).trim(),
       age: Number(req.body.age),
       username,
       password: hashedPassword,
@@ -84,18 +84,18 @@ exports.updateUser = async (req, res) => {
     const user = await User.findById(req.params.id);
     if (!user) return res.status(404).json({ message: "User not found." });
 
-    const username = req.body.username.trim();
+    const username = String(req.body.username).trim();
     const duplicate = await User.findOne({ username, _id: { $ne: user._id } });
     if (duplicate) {
       return res.status(409).json({ errors: { username: "This username is already taken." } });
     }
 
-    user.name = req.body.name.trim();
+    user.name = String(req.body.name).trim();
     user.age = Number(req.body.age);
     user.username = username;
     user.role = req.body.role || user.role || "staff";
-    if (req.body.password && req.body.password.trim()) {
-      user.password = await bcrypt.hash(req.body.password, 10);
+    if (req.body.password && String(req.body.password).trim()) {
+      user.password = await bcrypt.hash(String(req.body.password), 10);
     }
 
     await user.save();

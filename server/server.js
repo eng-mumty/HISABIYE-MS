@@ -5,8 +5,15 @@ const userRoutes = require("./routes/userRoutes");
 
 const app = express();
 
-app.use(express.json()); // lets Express read JSON sent by the frontend
-app.use("/api/users", userRoutes); // every /api/users request goes to userRoutes
+app.use(express.json({ limit: "10kb" })); 
+app.use("/api/users", userRoutes); 
+
+app.use((err, req, res, next) => {
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({ message: "Invalid JSON." });
+  }
+  res.status(500).json({ message: "Server error." });
+});
 
 const PORT = process.env.PORT || 5000;
 
