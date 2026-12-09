@@ -1,8 +1,8 @@
-export default function ConfirmDialog({ user, onCancel, onConfirm }) {
+export default function ConfirmDialog({ user, title = "Delete User", onCancel, onConfirm }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1F3A]/50 p-4 backdrop-blur-sm">
       <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl">
-        <h2 className="text-lg font-bold text-[#0B1F3A]">Delete User</h2>
+        <h2 className="text-lg font-bold text-[#0B1F3A]">{title}</h2>
         <p className="mt-2 text-sm text-[#0B1F3A]/80">
           Are you sure you want to delete <strong className="text-[#0B1F3A]">{user.name}</strong>? This
           cannot be undone.
