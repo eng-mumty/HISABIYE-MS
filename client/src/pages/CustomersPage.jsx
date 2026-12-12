@@ -24,7 +24,9 @@ const getInitials = (name) =>
     .join("")
     .toUpperCase();
 
-export default function CustomersPage() {
+export default function CustomersPage({ user }) {
+  const isAdmin = user?.role === "admin"; // only admin can delete
+
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [pageError, setPageError] = useState("");
@@ -233,7 +235,7 @@ export default function CustomersPage() {
         </div>
       </div>
 
-      {/* Actions menu: Edit and Delete */}
+      {/* Actions menu: Edit (everyone) and Delete (admin only) */}
       {menu && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setMenu(null)} />
@@ -250,15 +252,17 @@ export default function CustomersPage() {
             >
               <Pencil size={15} /> Edit
             </button>
-            <button
-              onClick={() => {
-                setDeletingCustomer(menu.customer);
-                setMenu(null);
-              }}
-              className="flex w-full items-center gap-2 px-3 py-2 text-sm text-[#FF7900] hover:bg-[#F5F7FA]"
-            >
-              <Trash2 size={15} /> Delete
-            </button>
+            {isAdmin && (
+              <button
+                onClick={() => {
+                  setDeletingCustomer(menu.customer);
+                  setMenu(null);
+                }}
+                className="flex w-full items-center gap-2 px-3 py-2 text-sm text-[#FF7900] hover:bg-[#F5F7FA]"
+              >
+                <Trash2 size={15} /> Delete
+              </button>
+            )}
           </div>
         </>
       )}
