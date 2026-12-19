@@ -12,6 +12,8 @@ import UsersPage from "./pages/UsersPage";
 import CustomersPage from "./pages/CustomersPage";
 import TaskManagerPage from "./pages/TaskManagerPage";
 import LoginPage from "./pages/LoginPage";
+import WalletsPage from "./pages/WalletsPage";
+import PaymentsPage from "./pages/PaymentsPage";
 
 const getSavedUser = () => {
   try {
@@ -98,6 +100,10 @@ export default function App() {
           path="/tasks"
           element={<TaskManagerPage user={user} />}
         />
+
+        {/* MOVED: now inside the Layout group */}
+        <Route path="/wallets" element={<WalletsPage user={user} />} />
+        <Route path="/payments" element={<PaymentsPage user={user} />} />
       </Route>
 
       <Route

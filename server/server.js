@@ -7,6 +7,8 @@ const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const customerRoutes = require("./routes/customerRoutes");
 const taskRoutes = require("./routes/taskRoutes");
+const walletRoutes = require("./routes/walletRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
 
 if (!process.env.JWT_SECRET) {
   console.error("JWT_SECRET is missing in server/.env");
@@ -21,6 +23,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/customers", customerRoutes);
 app.use("/api/tasks", taskRoutes);
+app.use("/api/wallets", walletRoutes);
+app.use("/api/payments", paymentRoutes);
 
 // Error handling
 app.use((err, req, res, next) => {

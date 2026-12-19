@@ -5,12 +5,16 @@ import {
   Contact,
   LogOut,
   ClipboardList,
+  Wallet, // ADDED
+  Banknote, // ADDED
 } from "lucide-react";
 
 const items = [
   { to: "/users", label: "Users", icon: Users, adminOnly: true },
   { to: "/customers", label: "Customers", icon: Contact },
   { to: "/tasks", label: "Task Manager", icon: ClipboardList },
+  { to: "/wallets", label: "Wallets", icon: Wallet }, // ADDED
+  { to: "/payments", label: "Payments", icon: Banknote }, // ADDED
 ];
 
 export default function Sidebar({ user, onLogout }) {

@@ -1,6 +1,7 @@
 const Customer = require("../models/Customer");
+const Payment = require("../models/Payment"); 
 
-// Checks the data and returns an object of error messages (empty = valid)
+
 const validateCustomer = (body) => {
   const errors = {};
   const { name, phoneNumber, address } = body;
@@ -18,7 +19,7 @@ const validateCustomer = (body) => {
   return errors;
 };
 
-// GET /api/customers
+
 exports.getCustomers = async (req, res) => {
   try {
     const customers = await Customer.find().sort({ _id: -1 });
@@ -28,7 +29,7 @@ exports.getCustomers = async (req, res) => {
   }
 };
 
-// POST /api/customers
+
 exports.createCustomer = async (req, res) => {
   try {
     const errors = validateCustomer(req.body);
@@ -46,7 +47,7 @@ exports.createCustomer = async (req, res) => {
   }
 };
 
-// PUT /api/customers/:id
+
 exports.updateCustomer = async (req, res) => {
   try {
     const errors = validateCustomer(req.body);
@@ -70,6 +71,12 @@ exports.updateCustomer = async (req, res) => {
 // DELETE /api/customers/:id
 exports.deleteCustomer = async (req, res) => {
   try {
+  
+    const hasPayments = await Payment.exists({ customer: req.params.id });
+    if (hasPayments) {
+      return res.status(409).json({ message: "This customer has payments and cannot be deleted." });
+    }
+
     const customer = await Customer.findByIdAndDelete(req.params.id);
     if (!customer) return res.status(404).json({ message: "Customer not found." });
     res.status(200).json({ message: "Customer deleted successfully." });
