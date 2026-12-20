@@ -32,15 +32,16 @@ export default function LoginPage({ onLogin }) {
   };
 
   const inputClass =
-    "w-full rounded-lg border border-[#E2E8F0] bg-[#F5F7FA] px-3 py-2.5 text-sm text-[#0B1F3A] outline-none focus:bg-white focus:ring-2 focus:ring-[#FF7900]";
+    "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:bg-white focus:ring-2 focus:ring-brand";
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0B1F3A] p-4">
+    <div className="flex min-h-screen items-center justify-center bg-linear-to-br from-sidebar to-sidebar-deep p-4">
       <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-2xl">
-        <h1 className="mb-1 text-center text-2xl font-bold tracking-wide text-[#0B1F3A]">
-          HISAB<span className="text-[#FF7900]">IYE</span>
+        <img src="/hirgal-logo.svg" alt="" className="mx-auto mb-3 h-14 w-14 rounded-2xl" />
+        <h1 className="mb-1 text-center text-2xl font-bold tracking-wide text-ink">
+          HIR<span className="text-brand">GAL</span>
         </h1>
-        <p className="mb-6 text-center text-sm text-[#0B1F3A]/70">Login to continue</p>
+        <p className="mb-6 text-center text-sm text-ink/70">Login to continue</p>
 
         {error && (
           <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>
@@ -48,7 +49,7 @@ export default function LoginPage({ onLogin }) {
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0B1F3A]">Username</label>
+            <label className="mb-1.5 block text-sm font-semibold text-ink">Username</label>
             <input
               name="username"
               value={form.username}
@@ -59,7 +60,7 @@ export default function LoginPage({ onLogin }) {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#0B1F3A]">Password</label>
+            <label className="mb-1.5 block text-sm font-semibold text-ink">Password</label>
             <input
               name="password"
               type="password"
@@ -73,7 +74,7 @@ export default function LoginPage({ onLogin }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-[#FF7900] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60"
+            className="w-full rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60"
           >
             {loading ? "Logging in..." : "Login"}
           </button>

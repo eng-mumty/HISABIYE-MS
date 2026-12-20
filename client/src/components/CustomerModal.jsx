@@ -63,24 +63,24 @@ export default function CustomerModal({ customer, onClose, onSave }) {
   };
 
   const inputClass = (field) =>
-    `w-full rounded-lg border bg-[#F5F7FA] px-3 py-2.5 text-sm text-[#0B1F3A] outline-none focus:bg-white focus:ring-2 focus:ring-[#FF7900] ${
-      errors[field] ? "border-red-500" : "border-[#E2E8F0]"
+    `w-full rounded-lg border bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:bg-white focus:ring-2 focus:ring-brand ${
+      errors[field] ? "border-red-500" : "border-line"
     }`;
 
-  const labelClass = "mb-1.5 block text-sm font-semibold text-[#0B1F3A]";
+  const labelClass = "mb-1.5 block text-sm font-semibold text-ink";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1F3A]/50 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4 backdrop-blur-sm">
       <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
         <div className="mb-1 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[#0B1F3A]">
+          <h2 className="text-lg font-bold text-ink">
             {isEdit ? "Edit Customer" : "Add Customer"}
           </h2>
-          <button onClick={onClose} className="text-[#0B1F3A]/60 hover:text-[#FF7900]">
+          <button onClick={onClose} className="text-ink/60 hover:text-brand">
             <X size={20} />
           </button>
         </div>
-        <p className="mb-5 text-sm text-[#0B1F3A]/70">
+        <p className="mb-5 text-sm text-ink/70">
           {isEdit
             ? "Update the information of this customer."
             : "Fill in the details to add a new customer."}
@@ -93,7 +93,7 @@ export default function CustomerModal({ customer, onClose, onSave }) {
         <form onSubmit={handleSubmit} noValidate autoComplete="off" className="space-y-4">
           <div>
             <label className={labelClass}>
-              Name <span className="text-[#FF7900]">*</span>
+              Name <span className="text-brand">*</span>
             </label>
             <input
               name="name"
@@ -108,14 +108,14 @@ export default function CustomerModal({ customer, onClose, onSave }) {
 
           <div>
             <label className={labelClass}>
-              Phone Number <span className="text-[#FF7900]">*</span>
+              Phone Number <span className="text-brand">*</span>
             </label>
             <div
-              className={`flex items-center overflow-hidden rounded-lg border bg-[#F5F7FA] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#FF7900] ${
-                errors.phoneNumber ? "border-red-500" : "border-[#E2E8F0]"
+              className={`flex items-center overflow-hidden rounded-lg border bg-surface focus-within:bg-white focus-within:ring-2 focus-within:ring-brand ${
+                errors.phoneNumber ? "border-red-500" : "border-line"
               }`}
             >
-              <span className="select-none border-r border-[#E2E8F0] bg-[#E2E8F0]/60 px-3 py-2.5 text-sm font-semibold text-[#0B1F3A]">
+              <span className="select-none border-r border-line bg-line/60 px-3 py-2.5 text-sm font-semibold text-ink">
                 {PREFIX}
               </span>
               <input
@@ -126,7 +126,7 @@ export default function CustomerModal({ customer, onClose, onSave }) {
                 maxLength={9}
                 placeholder="611234567"
                 autoComplete="off"
-                className="w-full bg-transparent px-3 py-2.5 text-sm text-[#0B1F3A] outline-none"
+                className="w-full bg-transparent px-3 py-2.5 text-sm text-ink outline-none"
               />
             </div>
             {errors.phoneNumber && <p className="mt-1 text-sm text-red-600">{errors.phoneNumber}</p>}
@@ -134,7 +134,7 @@ export default function CustomerModal({ customer, onClose, onSave }) {
 
           <div>
             <label className={labelClass}>
-              Address <span className="text-[#FF7900]">*</span>
+              Address <span className="text-brand">*</span>
             </label>
             <input
               name="address"
@@ -151,14 +151,14 @@ export default function CustomerModal({ customer, onClose, onSave }) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+              className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-[#FF7900] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60"
+              className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60"
             >
               {saving ? "Saving..." : isEdit ? "Save Changes" : "Add Customer"}
             </button>

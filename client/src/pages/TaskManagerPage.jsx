@@ -31,6 +31,7 @@ export default function TaskManagerPage({ user }) {
   const [showModal, setShowModal] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
   const [deletingTask, setDeletingTask] = useState(null);
+  const [finishingTask, setFinishingTask] = useState(null); // task waiting for "Finish" confirmation
   const [search, setSearch] = useState("");
   const [refreshing, setRefreshing] = useState(false);
 
@@ -88,14 +89,12 @@ export default function TaskManagerPage({ user }) {
     await fetchTasks();
   };
 
-  const handleFinish = async (task) => {
-    if (task.ends?.date) return;
+  // Runs when the user clicks "Finish Task" inside the confirm dialog
+  const handleFinish = async () => {
+    const task = finishingTask;
+    setFinishingTask(null); // close the dialog
 
-    const confirmed = window.confirm(
-      `Are you sure you want to finish "${task.title}"?`
-    );
-
-    if (!confirmed) return;
+    if (!task || task.ends?.date) return;
 
     try {
       await api.patch(`/tasks/${task._id}/finish`);
@@ -122,9 +121,9 @@ export default function TaskManagerPage({ user }) {
 
   return (
     <div>
-      <nav className="mb-4 flex items-center gap-2 text-sm text-[#0B1F3A]">
+      <nav className="mb-4 flex items-center gap-2 text-sm text-ink">
         <Home size={16} />
-        <ChevronRight size={14} className="text-[#0B1F3A]/50" />
+        <ChevronRight size={14} className="text-ink/50" />
         <span className="font-semibold">Task Manager</span>
       </nav>
 
@@ -134,18 +133,18 @@ export default function TaskManagerPage({ user }) {
         </p>
       )}
 
-      <div className="min-h-[320px] rounded-xl border border-[#E2E8F0] bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] px-4 py-4 sm:px-5">
+      <div className="min-h-[320px] rounded-xl border border-line bg-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-4 sm:px-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B1F3A] text-white">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-ink text-white">
               <ClipboardList size={20} />
             </div>
 
             <div>
-              <h1 className="text-xl font-bold text-[#0B1F3A]">
+              <h1 className="text-xl font-bold text-ink">
                 Task Manager
               </h1>
-              <p className="text-xs text-[#0B1F3A]/60">
+              <p className="text-xs text-ink/60">
                 Manage your tasks
               </p>
             </div>
@@ -155,19 +154,19 @@ export default function TaskManagerPage({ user }) {
             <div className="relative">
               <Search
                 size={16}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-[#0B1F3A]/50"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/50"
               />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search tasks"
-                className="w-52 rounded-lg border border-[#E2E8F0] bg-[#F5F7FA] py-2 pl-9 pr-3 text-sm text-[#0B1F3A] outline-none focus:bg-white focus:ring-2 focus:ring-[#FF7900]"
+                className="w-52 rounded-lg border border-line bg-surface py-2 pl-9 pr-3 text-sm text-ink outline-none focus:bg-white focus:ring-2 focus:ring-brand"
               />
             </div>
 
             <button
               onClick={openAdd}
-              className="flex items-center gap-2 rounded-lg bg-[#FF7900] px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+              className="flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
             >
               <Plus size={18} />
               Create Task
@@ -176,7 +175,7 @@ export default function TaskManagerPage({ user }) {
             <button
               onClick={handleRefresh}
               aria-label="Refresh"
-              className="rounded-lg border border-[#E2E8F0] bg-white p-2 text-[#0B1F3A] hover:bg-[#F5F7FA]"
+              className="rounded-lg border border-line bg-white p-2 text-ink hover:bg-surface"
             >
               <RefreshCw
                 size={18}
@@ -188,8 +187,8 @@ export default function TaskManagerPage({ user }) {
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1000px] text-left">
-            <thead className="border-b border-[#E2E8F0] bg-[#F5F7FA]">
-              <tr className="text-xs uppercase tracking-wider text-[#0B1F3A]">
+            <thead className="border-b border-line bg-surface">
+              <tr className="text-xs uppercase tracking-wider text-ink">
                 <th className="px-4 py-3 font-semibold">#</th>
                 <th className="px-4 py-3 font-semibold">Title</th>
                 <th className="px-4 py-3 font-semibold">Customer</th>
@@ -206,13 +205,13 @@ export default function TaskManagerPage({ user }) {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="10" className="px-5 py-10 text-center text-sm text-[#0B1F3A]">
+                  <td colSpan="10" className="px-5 py-10 text-center text-sm text-ink">
                     Loading tasks...
                   </td>
                 </tr>
               ) : filteredTasks.length === 0 ? (
                 <tr>
-                  <td colSpan="10" className="px-5 py-10 text-center text-sm text-[#0B1F3A]">
+                  <td colSpan="10" className="px-5 py-10 text-center text-sm text-ink">
                     {tasks.length === 0 ? "No tasks yet." : "No tasks found."}
                   </td>
                 </tr>
@@ -223,37 +222,37 @@ export default function TaskManagerPage({ user }) {
                   return (
                     <tr
                       key={task._id}
-                      className="border-b border-[#E2E8F0] last:border-0 hover:bg-[#FFF6EE]"
+                      className="border-b border-line last:border-0 hover:bg-brand-soft"
                     >
-                      <td className="px-4 py-3 text-sm text-[#0B1F3A]/70">
+                      <td className="px-4 py-3 text-sm text-ink/70">
                         {index + 1}
                       </td>
 
-                      <td className="px-4 py-3 text-sm font-semibold text-[#0B1F3A]">
+                      <td className="px-4 py-3 text-sm font-semibold text-ink">
                         {task.title}
                       </td>
 
-                      <td className="px-4 py-3 text-sm text-[#0B1F3A]">
+                      <td className="px-4 py-3 text-sm text-ink">
                         {task.customer?.name || "-"}
                       </td>
 
-                      <td className="px-4 py-3 text-sm text-[#0B1F3A]">
+                      <td className="px-4 py-3 text-sm text-ink">
                         {task.starts?.user?.name || "-"}
                       </td>
 
-                      <td className="px-4 py-3 text-sm text-[#0B1F3A]">
+                      <td className="px-4 py-3 text-sm text-ink">
                         {formatDate(task.starts?.date)}
                       </td>
 
-                      <td className="px-4 py-3 text-sm text-[#0B1F3A]">
+                      <td className="px-4 py-3 text-sm text-ink">
                         {task.ends?.user?.name || "-"}
                       </td>
 
-                      <td className="px-4 py-3 text-sm text-[#0B1F3A]">
+                      <td className="px-4 py-3 text-sm text-ink">
                         {formatDate(task.ends?.date)}
                       </td>
 
-                      <td className="px-4 py-3 text-sm font-semibold text-[#0B1F3A]">
+                      <td className="px-4 py-3 text-sm font-semibold text-ink">
                         {Number(task.price || 0).toLocaleString()}
                       </td>
 
@@ -278,13 +277,13 @@ export default function TaskManagerPage({ user }) {
                               <button
                                 onClick={() => openEdit(task)}
                                 title="Edit Task"
-                                className="rounded-lg p-2 text-[#0B1F3A] hover:bg-[#E2E8F0]"
+                                className="rounded-lg p-2 text-ink hover:bg-line"
                               >
                                 <Pencil size={16} />
                               </button>
 
                               <button
-                                onClick={() => handleFinish(task)}
+                                onClick={() => setFinishingTask(task)}
                                 title="Finish Task"
                                 className="rounded-lg p-2 text-green-600 hover:bg-green-50"
                               >
@@ -297,7 +296,7 @@ export default function TaskManagerPage({ user }) {
                             <button
                               onClick={() => setDeletingTask(task)}
                               title="Delete Task"
-                              className="rounded-lg p-2 text-[#FF7900] hover:bg-orange-50"
+                              className="rounded-lg p-2 text-brand hover:bg-brand-soft"
                             >
                               <Trash2 size={16} />
                             </button>
@@ -321,6 +320,21 @@ export default function TaskManagerPage({ user }) {
             setEditingTask(null);
           }}
           onSave={handleSave}
+        />
+      )}
+
+      {finishingTask && (
+        <ConfirmDialog
+          title="Finish Task"
+          message={
+            <>
+              Are you sure you want to finish{" "}
+              <strong className="text-ink">{finishingTask.title}</strong>?
+            </>
+          }
+          confirmLabel="Finish Task"
+          onCancel={() => setFinishingTask(null)}
+          onConfirm={handleFinish}
         />
       )}
 

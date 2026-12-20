@@ -1,1 +1,18 @@
 @import "tailwindcss";
+
+/*
+  HIRGAL brand colours.
+  Each --color-* variable becomes a Tailwind utility automatically,
+  e.g. --color-brand gives bg-brand, text-brand, ring-brand, border-brand.
+  Change a value here and the whole app updates.
+*/
+@theme {
+  --color-brand: #7c3aed;        /* main purple: buttons, active links, focus rings */
+  --color-brand-dark: #6d28d9;   /* darker purple for hover states */
+  --color-brand-soft: #f3eefe;   /* very light purple: table row hover, badges */
+  --color-ink: #1e1b4b;          /* main text colour (deep indigo) */
+  --color-surface: #f7f5fc;      /* page background and input background */
+  --color-line: #e7e3f1;         /* borders and dividers */
+  --color-sidebar: #3b0f80;      /* sidebar gradient, top */
+  --color-sidebar-deep: #1f0a4d; /* sidebar gradient, bottom */
+}
