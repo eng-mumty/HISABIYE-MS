@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import {
   Routes,
@@ -8,6 +7,7 @@ import {
 } from "react-router-dom";
 
 import Sidebar from "./components/Sidebar";
+import Topbar from "./components/Topbar";
 import UsersPage from "./pages/UsersPage";
 import CustomersPage from "./pages/CustomersPage";
 import TaskManagerPage from "./pages/TaskManagerPage";
@@ -30,17 +30,38 @@ const firstPath = (user) =>
   user?.role === "admin" ? "/users" : "/customers";
 
 function Layout({ user, onLogout }) {
+  const [collapsed, setCollapsed] = useState(false); // desktop: icons only
+  const [mobileOpen, setMobileOpen] = useState(false); // phone: sidebar open
+
   if (!user) {
     return <Navigate to="/login" replace />;
   }
 
-  return (
-    <div className="flex min-h-screen flex-col bg-surface md:flex-row">
-      <Sidebar user={user} onLogout={onLogout} />
+  // The topbar button collapses the sidebar on desktop, and opens it on phones
+  const toggleSidebar = () => {
+    if (window.innerWidth < 768) {
+      setMobileOpen(!mobileOpen);
+    } else {
+      setCollapsed(!collapsed);
+    }
+  };
 
-      <main className="min-w-0 flex-1 p-4 sm:p-8">
-        <Outlet />
-      </main>
+  return (
+    <div className="flex min-h-screen bg-surface">
+      <Sidebar
+        user={user}
+        collapsed={collapsed}
+        mobileOpen={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+      />
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Topbar user={user} onLogout={onLogout} onToggleSidebar={toggleSidebar} />
+
+        <main className="min-w-0 flex-1 p-4 sm:p-8">
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 }
